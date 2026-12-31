@@ -23,6 +23,8 @@ $sleeping = fn() => sleep(2);
 
             <x-docs::summary.header href="#button-icons" label="Button Icons" />
 
+            <x-docs::summary.header href="#button-icon-variant" label="Button Icon Variant" />
+
             <x-docs::summary.header href="#button-link" label="Button Link" />
 
             <x-docs::summary.header href="#loading-spinner" label="Loading Spinner" />
@@ -402,6 +404,19 @@ $sleeping = fn() => sleep(2);
             @endverbatim
         </x-slot>
     </x-docs::code.preview>
+
+    <x-docs::subtitle id="button-icon-variant" title="Button Icon Variant" />
+
+    <x-docs::text>
+        Choose the variant of the icons of a button.
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <x-button icon="user" label="Outline" />
+            <x-button icon="user" label="Solid" icon-variant="solid" />
+        @endverbatim
+    </x-docs::code.block>
 
     <x-docs::subtitle id="button-link" title="Button Link" />
 

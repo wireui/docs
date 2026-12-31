@@ -34,6 +34,12 @@ state([
 
             <x-docs::summary.header href="#multiple-dates" label="Multiple Dates" />
 
+            <x-docs::summary.header href="#range" label="Range Of Dates" />
+
+            <x-docs::summary.header href="#range-model" label="Range Model" />
+
+            <x-docs::summary.header href="#interval" label="Interval Of Minutes" />
+
             <x-docs::summary.header href="#start-of-week" label="Start Of Week" />
 
             <x-docs::summary.header href="#disabled-dates" label="Disabled Dates" />
@@ -215,6 +221,50 @@ state([
             @endverbatim
         </x-slot>
     </x-docs::code.preview>
+
+    <x-docs::subtitle id="range" title="Range Of Dates" />
+
+    <x-docs::text>
+        Pick the start and the end of a period in one calendar. The range has dates only, without time.
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <x-datetime-picker label="Period" wire:model="period" range />
+        @endverbatim
+    </x-docs::code.block>
+
+    <x-docs::subtitle id="range-model" title="Range Model" />
+
+    <x-docs::text>
+        The model has the keys <x-docs::mark>start</x-docs::mark> and <x-docs::mark>end</x-docs::mark>. It changes only when both days are picked.
+    </x-docs::text>
+
+    <x-docs::code.block language="php">
+        @verbatim
+            public array $period = ['start' => null, 'end' => null];
+
+            public function save(): void
+            {
+                $this->validate([
+                    'period.start' => ['required', 'date'],
+                    'period.end' => ['required', 'date', 'after_or_equal:period.start'],
+                ]);
+            }
+        @endverbatim
+    </x-docs::code.block>
+
+    <x-docs::subtitle id="interval" title="Interval Of Minutes" />
+
+    <x-docs::text>
+        Show only some minutes in the time selector.
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <x-datetime-picker label="Appointment" wire:model="appointment" interval="15" />
+        @endverbatim
+    </x-docs::code.block>
 
     <x-docs::subtitle id="start-of-week" title="Start Of Week" />
 

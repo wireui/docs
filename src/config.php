@@ -16,6 +16,7 @@ return [
                 'Installation',
                 'CSS Utilities',
                 'Troubleshooting',
+                'Upgrade Guide',
             ],
         ],
 
@@ -30,6 +31,7 @@ return [
                 'Icon',
                 'Link',
                 'Modal',
+                'Tooltip',
             ],
             'Form Components' => [
                 'Checkbox',
@@ -37,6 +39,7 @@ return [
                 'Currency',
                 'Datetime Picker',
                 'Errors',
+                'File',
                 'Input',
                 'Maskable',
                 'Native Select',
@@ -45,6 +48,7 @@ return [
                 'Phone',
                 'Radio',
                 'Select',
+                'Tags',
                 'Textarea',
                 'Time Picker',
                 'Toggle',
@@ -130,6 +134,8 @@ return [
 
         'errors' => ComponentAPI::errors(),
 
+        'file' => ComponentAPI::file(),
+
         'icon' => ComponentAPI::icon(),
 
         'input' => ComponentAPI::input(),
@@ -158,11 +164,15 @@ return [
 
         'select-user-option' => ComponentAPI::selectUserOption(),
 
+        'tags' => ComponentAPI::tags(),
+
         'textarea' => ComponentAPI::textarea(),
 
         'time-picker' => ComponentAPI::timePicker(),
 
         'toggle' => ComponentAPI::toggle(),
+
+        'tooltip' => ComponentAPI::tooltip(),
     ],
 
 ];

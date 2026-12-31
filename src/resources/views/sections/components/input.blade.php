@@ -21,6 +21,8 @@
 
             <x-docs::summary.header href="#input-append" label="Input Append" />
 
+            <x-docs::summary.header href="#input-required-mark" label="Input Required Mark" />
+
             <x-docs::summary.header href="#input-api" label="Input API" />
         </x-docs::summary>
     </x-slot>
@@ -226,6 +228,32 @@
             @endverbatim
         </x-slot>
     </x-docs::code.preview>
+
+    <x-docs::subtitle id="input-required-mark" title="Input Required Mark" />
+
+    <x-docs::text>
+        Show a mark beside the label of a required field. It works in every form component.
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <x-input label="Name" required required-mark="*" />
+        @endverbatim
+    </x-docs::code.block>
+
+    <x-docs::text>
+        To show it in all required fields, set it in <x-docs::mark>config/wireui.php</x-docs::mark>. Use
+        <x-docs::mark>:required-mark="false"</x-docs::mark> to hide it in one field.
+    </x-docs::text>
+
+    <x-docs::code.block language="php">
+        @verbatim
+            'style' => [
+                ...
+                'required-mark' => '*',
+            ],
+        @endverbatim
+    </x-docs::code.block>
 
     <x-docs::subtitle id="input-api" title="Input API" />
 

@@ -250,6 +250,11 @@ class ComponentAPI
                     'default' => 'CONFIG',
                     'required' => 'false',
                 ],
+                'icon-variant' => [
+                    'type' => 'string',
+                    'default' => 'null',
+                    'required' => 'false',
+                ],
                 'right-icon' => [
                     'type' => 'string',
                     'default' => 'null',
@@ -482,9 +487,14 @@ class ComponentAPI
                     'default' => 'null',
                     'required' => 'false',
                 ],
+                'range' => [
+                    'type' => 'boolean',
+                    'default' => 'false',
+                    'required' => 'false',
+                ],
                 'interval' => [
                     'type' => 'string|number',
-                    'default' => '10',
+                    'default' => '1',
                     'required' => 'false',
                 ],
                 'max-time' => [
@@ -785,6 +795,34 @@ class ComponentAPI
         ];
     }
 
+    public static function file(): array
+    {
+        return [
+            'props' => [
+                'text' => [
+                    'type' => 'string',
+                    'default' => 'trans(\'wireui::messages.file.choose\')',
+                    'required' => 'false',
+                ],
+                'accept' => [
+                    'type' => 'string',
+                    'default' => 'null',
+                    'required' => 'false',
+                ],
+                'multiple' => [
+                    'type' => 'boolean',
+                    'default' => 'false',
+                    'required' => 'false',
+                ],
+                'wire:model' => [
+                    'type' => 'string',
+                    'default' => 'null',
+                    'required' => 'true',
+                ],
+            ],
+        ];
+    }
+
     public static function icon(): array
     {
         return [
@@ -895,6 +933,11 @@ class ComponentAPI
                 'invalidated' => [
                     'type' => 'boolean',
                     'default' => 'false',
+                    'required' => 'false',
+                ],
+                'required-mark' => [
+                    'type' => 'string|boolean',
+                    'default' => 'CONFIG',
                     'required' => 'false',
                 ],
                 'with-error-icon' => [
@@ -1071,6 +1114,11 @@ class ComponentAPI
     {
         return [
             'props' => [
+                'fullscreen' => [
+                    'type' => 'boolean|string',
+                    'default' => 'false',
+                    'required' => 'false',
+                ],
                 'hide-close' => [
                     'type' => 'boolean',
                     'default' => 'false',
@@ -1137,6 +1185,16 @@ class ComponentAPI
     {
         return [
             'props' => [
+                'timeout' => [
+                    'type' => 'number|boolean',
+                    'default' => '8500',
+                    'required' => 'false',
+                ],
+                'mobile-position' => [
+                    'type' => 'string',
+                    'default' => 'bottom',
+                    'required' => 'false',
+                ],
                 'z-index' => [
                     'type' => 'string',
                     'default' => 'CONFIG',
@@ -1358,6 +1416,11 @@ class ComponentAPI
                     'default' => 'false',
                     'required' => 'false',
                 ],
+                'search-placeholder' => [
+                    'type' => 'string',
+                    'default' => 'trans(\'wireui::messages.search_here\')',
+                    'required' => 'false',
+                ],
                 'min-items-for-search' => [
                     'type' => 'number',
                     'default' => '11',
@@ -1365,6 +1428,9 @@ class ComponentAPI
                 ],
             ],
             'slots' => [
+                'option' => [
+                    'description' => 'Alpine markup of each option.',
+                ],
                 'beforeOptions' => [
                     'description' => 'Slot to add content before the options.',
                 ],
@@ -1470,6 +1536,24 @@ class ComponentAPI
         ];
     }
 
+    public static function tags(): array
+    {
+        return [
+            'props' => [
+                'max' => [
+                    'type' => 'number',
+                    'default' => 'null',
+                    'required' => 'false',
+                ],
+                'placeholder' => [
+                    'type' => 'string',
+                    'default' => 'null',
+                    'required' => 'false',
+                ],
+            ],
+        ];
+    }
+
     public static function textarea(): array
     {
         return [
@@ -1483,6 +1567,37 @@ class ComponentAPI
                     'type' => 'number',
                     'default' => '4',
                     'required' => 'false',
+                ],
+            ],
+        ];
+    }
+
+    public static function tooltip(): array
+    {
+        return [
+            'props' => [
+                'text' => [
+                    'type' => 'string',
+                    'default' => 'null',
+                    'required' => 'true',
+                ],
+                'delay' => [
+                    'type' => 'number',
+                    'default' => '0',
+                    'required' => 'false',
+                ],
+                'position' => [
+                    'type' => 'string',
+                    'default' => 'top',
+                    'required' => 'false',
+                ],
+            ],
+            'slots' => [
+                'slot' => [
+                    'description' => 'Element that shows the tooltip.',
+                ],
+                'text' => [
+                    'description' => 'Slot to add content to the tooltip.',
                 ],
             ],
         ];

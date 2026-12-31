@@ -109,6 +109,16 @@
     </x-docs::code.block>
 
     <x-docs::text>
+        When the application is behind a proxy that changes the host, use a relative URL:
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <wireui:scripts :absolute="false" />
+        @endverbatim
+    </x-docs::code.block>
+
+    <x-docs::text>
         <b>3.</b> Incorporate the following configurations into your Tailwind CSS setup, located in the
         <x-docs::mark>tailwind.config.js</x-docs::mark> file:
     </x-docs::text>

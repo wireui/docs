@@ -69,6 +69,12 @@ $confirmFull = fn() => $this->notification()->confirm([
 
             <x-docs::summary.header href="#confirm-notification" label="Confirm Notification" />
 
+            <x-docs::summary.header href="#notification-redirect" label="Notification After Redirect" />
+
+            <x-docs::summary.header href="#notification-timeout" label="Default Timeout" />
+
+            <x-docs::summary.header href="#notification-mobile" label="Mobile Position" />
+
             <x-docs::summary.header href="#notification-events" label="Notification Events" />
 
             <x-docs::summary.header href="#notifications-api" label="Notifications API" />
@@ -348,6 +354,47 @@ $confirmFull = fn() => $this->notification()->confirm([
             @endverbatim
         </x-slot>
     </x-docs::code.preview>
+
+    <x-docs::subtitle id="notification-redirect" title="Notification After Redirect" />
+
+    <x-docs::text>
+        Use <x-docs::mark>session</x-docs::mark> to keep the notification and show it on the next page.
+    </x-docs::text>
+
+    <x-docs::code.block language="php">
+        @verbatim
+            public function save()
+            {
+                $this->notification()->session()->success('Profile saved');
+
+                return $this->redirect('/profile');
+            }
+        @endverbatim
+    </x-docs::code.block>
+
+    <x-docs::subtitle id="notification-timeout" title="Default Timeout" />
+
+    <x-docs::text>
+        Change how many milliseconds every notification stays open. A notification with its own <x-docs::mark>timeout</x-docs::mark> keeps it, and <x-docs::mark>false</x-docs::mark> keeps them open until they are closed.
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <x-notifications :timeout="4000" />
+        @endverbatim
+    </x-docs::code.block>
+
+    <x-docs::subtitle id="notification-mobile" title="Mobile Position" />
+
+    <x-docs::text>
+        On small screens the notifications are at the bottom. Move them to the top when they cover your navigation.
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <x-notifications mobile-position="top" />
+        @endverbatim
+    </x-docs::code.block>
 
     <x-docs::subtitle id="notification-events" title="Notification Events" />
 

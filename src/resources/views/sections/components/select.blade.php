@@ -21,6 +21,10 @@
 
             <x-docs::summary.header href="#after-options-slot" label="After Options Slot" />
 
+            <x-docs::summary.header href="#option-slot" label="Option Slot" />
+
+            <x-docs::summary.header href="#search-placeholder" label="Search Placeholder" />
+
             <x-docs::summary.header href="#select-api" label="Select API" />
 
             <x-docs::summary.header href="#select-option-api" label="Select Option API" />
@@ -348,6 +352,37 @@
             @endverbatim
         </x-slot>
     </x-docs::code.preview>
+
+    <x-docs::subtitle id="option-slot" title="Option Slot" />
+
+    <x-docs::text>
+        Define how the select shows its options. The slot is Alpine markup with the current <x-docs::mark>option</x-docs::mark>, and works with <x-docs::mark>:options</x-docs::mark> and <x-docs::mark>:async-data</x-docs::mark>. Use <x-docs::mark>option.label</x-docs::mark> and <x-docs::mark>option.value</x-docs::mark> for the fields of <x-docs::mark>option-label</x-docs::mark> and <x-docs::mark>option-value</x-docs::mark>. Prefer <x-docs::mark>x-text</x-docs::mark>, because <x-docs::mark>x-html</x-docs::mark> would run markup saved by your users.
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <x-select label="User" wire:model="user" :options="$users" option-label="name" option-value="id">
+                <x-slot:option>
+                    <div>
+                        <div x-text="option.label"></div>
+                        <div class="text-xs opacity-70" x-text="option.email"></div>
+                    </div>
+                </x-slot:option>
+            </x-select>
+        @endverbatim
+    </x-docs::code.block>
+
+    <x-docs::subtitle id="search-placeholder" title="Search Placeholder" />
+
+    <x-docs::text>
+        Change the text of the search field.
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <x-select label="Ingredient" :options="$ingredients" search-placeholder="Search ingredients" />
+        @endverbatim
+    </x-docs::code.block>
 
     <x-docs::subtitle id="select-api" title="Select API" />
 
