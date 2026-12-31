@@ -356,7 +356,7 @@
     <x-docs::subtitle id="option-slot" title="Option Slot" />
 
     <x-docs::text>
-        Define how the select shows its options. The slot is Alpine markup with the current <x-docs::mark>option</x-docs::mark>, and works with <x-docs::mark>:options</x-docs::mark> and <x-docs::mark>:async-data</x-docs::mark>. Use <x-docs::mark>option.label</x-docs::mark> and <x-docs::mark>option.value</x-docs::mark> for the fields of <x-docs::mark>option-label</x-docs::mark> and <x-docs::mark>option-value</x-docs::mark>. Prefer <x-docs::mark>x-text</x-docs::mark>, because <x-docs::mark>x-html</x-docs::mark> would run markup saved by your users.
+        Define how the select shows its options. The slot is Alpine markup with the current <x-docs::mark>option</x-docs::mark>, and works with <x-docs::mark>:options</x-docs::mark> and <x-docs::mark>:async-data</x-docs::mark>. Use <x-docs::mark>option.label</x-docs::mark> and <x-docs::mark>option.value</x-docs::mark> for the fields of <x-docs::mark>option-label</x-docs::mark> and <x-docs::mark>option-value</x-docs::mark>. Prefer <x-docs::mark>x-text</x-docs::mark>, because <x-docs::mark>x-html</x-docs::mark> would run markup saved by your users. With <x-docs::mark>:options</x-docs::mark>, empty fields such as <x-docs::mark>0</x-docs::mark> and <x-docs::mark>false</x-docs::mark> are not sent, so they are <x-docs::mark>undefined</x-docs::mark> here.
     </x-docs::text>
 
     <x-docs::code.block language="blade">

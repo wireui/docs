@@ -358,7 +358,7 @@ $confirmFull = fn() => $this->notification()->confirm([
     <x-docs::subtitle id="notification-redirect" title="Notification After Redirect" />
 
     <x-docs::text>
-        Use <x-docs::mark>session</x-docs::mark> to keep the notification and show it on the next page.
+        Use <x-docs::mark>session</x-docs::mark> to keep the notification and show it on the next page. Its actions can open a <x-docs::mark>url</x-docs::mark>, but not call a <x-docs::mark>method</x-docs::mark>, because the component that sent it is no longer on the page.
     </x-docs::text>
 
     <x-docs::code.block language="php">
