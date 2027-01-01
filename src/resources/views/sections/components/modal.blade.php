@@ -32,6 +32,8 @@ $save = function () {
 
             <x-docs::summary.header href="#modal-card" label="Modal Card" />
 
+            <x-docs::summary.header href="#modal-card-fullscreen" label="Modal Card Fullscreen" />
+
             <x-docs::summary.header href="#modal-events" label="Modal Events" />
 
             <x-docs::summary.header href="#modal-api" label="Modal API" />
@@ -253,6 +255,20 @@ $save = function () {
         <b>$closeModal('myModal')</b>
         to close modal from your JavaScript code.
     </x-alert>
+
+    <x-docs::subtitle id="modal-card-fullscreen" title="Modal Card Fullscreen" />
+
+    <x-docs::text>
+        Use <x-docs::mark>fullscreen</x-docs::mark> to always fill the screen, or give it a breakpoint, <x-docs::mark>sm</x-docs::mark>, <x-docs::mark>md</x-docs::mark>, <x-docs::mark>lg</x-docs::mark> or <x-docs::mark>xl</x-docs::mark>, to fill only the screens below it.
+    </x-docs::text>
+
+    <x-docs::code.block language="blade">
+        @verbatim
+            <x-modal-card title="Edit Customer" name="customerModal" fullscreen="sm">
+                ...
+            </x-modal-card>
+        @endverbatim
+    </x-docs::code.block>
 
     <x-docs::subtitle id="modal-events" title="Modal Events" />
 

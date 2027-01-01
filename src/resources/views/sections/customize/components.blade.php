@@ -67,4 +67,46 @@
             ]),
         @endverbatim
     </x-docs::code.block>
+
+    <x-docs::subtitle id="icon-library" title="Icon Library" />
+
+    <x-docs::text>
+        WireUI uses Heroicons inside its components. To use another library, replace the <x-docs::mark>icon</x-docs::mark>
+        component and give the name that each icon has in the new library. Names without an alias stay the same.
+    </x-docs::text>
+
+    <x-docs::code.block language="php">
+        @verbatim
+            'icon' => Config::icon([
+                'aliases' => [
+                    'x-mark' => 'x',
+                    'chevron-up-down' => 'caret-up-down',
+                    'exclamation-circle' => 'warning-circle',
+                ],
+            ]),
+
+            ...
+
+            'components' => Config::defaultComponents([
+                'icon' => [
+                    'class' => App\View\Components\Icon::class,
+                ],
+            ]),
+        @endverbatim
+    </x-docs::code.block>
+
+    <x-docs::subtitle id="component-views" title="Component Views" />
+
+    <x-docs::text>
+        Each component has its own view folder. To change a view, copy it from
+        <x-docs::mark>vendor/wireui/wireui/src/Components</x-docs::mark> to
+        <x-docs::mark>resources/views/vendor/wireui-component-name</x-docs::mark>. Compare your copy with the original after each
+        update.
+    </x-docs::text>
+
+    <x-docs::code.block language="bash">
+        @verbatim
+            resources/views/vendor/wireui-popover/index.blade.php
+        @endverbatim
+    </x-docs::code.block>
 </div>

@@ -63,13 +63,13 @@ test('it should check links', function () {
         'href' => '/getting-started/css-utilities',
     ]);
     expect(WireUiDocs::getNextLink('troubleshooting'))->toBe([
-        'title' => 'Alert',
-        'href' => '/components/alert',
+        'title' => 'Upgrade Guide',
+        'href' => '/getting-started/upgrade-guide',
     ]);
 
     expect(WireUiDocs::getPreviousLink('alert'))->toBe([
-        'title' => 'Troubleshooting',
-        'href' => '/getting-started/troubleshooting',
+        'title' => 'Upgrade Guide',
+        'href' => '/getting-started/upgrade-guide',
     ]);
     expect(WireUiDocs::getNextLink('alert'))->toBe([
         'title' => 'Avatar',
@@ -81,16 +81,16 @@ test('it should check links', function () {
         'href' => '/components/link',
     ]);
     expect(WireUiDocs::getNextLink('modal'))->toBe([
-        'title' => 'Checkbox',
-        'href' => '/components/checkbox',
+        'title' => 'Tooltip',
+        'href' => '/components/tooltip',
     ]);
 
     expect(WireUiDocs::getPreviousLink('table'))->toBeNull();
     expect(WireUiDocs::getNextLink('table'))->toBeNull();
 
     expect(WireUiDocs::getPreviousLink('checkbox'))->toBe([
-        'title' => 'Modal',
-        'href' => '/components/modal',
+        'title' => 'Tooltip',
+        'href' => '/components/tooltip',
     ]);
     expect(WireUiDocs::getNextLink('checkbox'))->toBe([
         'title' => 'Color Picker',
