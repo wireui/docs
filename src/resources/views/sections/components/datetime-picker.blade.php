@@ -1,22 +1,32 @@
 <?php
 
-use function Livewire\Volt\{state};
+use Livewire\Component;
 
-state([
-    'model1' => '2021-05-22T02:48:00',
-    'model2' => null,
-    'model3' => null,
-    'model4' => null,
-    'model5' => null,
-    'model6' => [],
-    'model7' => null,
-    'model8' => '2021-05-22T02:48:00',
-    'model9' => '2021-05-22T02:48:00',
-    'model10' => '2021-05-22T02:48:00',
-    'model11' => '2021-05-22T02:48:00',
-    'model12' => '2021-05-22T02:48:00',
-]);
+new class extends Component {
+    public ?string $model1 = '2021-05-22T02:48:00';
 
+    public ?string $model2 = null;
+
+    public ?string $model3 = null;
+
+    public ?string $model4 = null;
+
+    public ?string $model5 = null;
+
+    public array $model6 = [];
+
+    public ?string $model7 = null;
+
+    public ?string $model8 = '2021-05-22T02:48:00';
+
+    public ?string $model9 = '2021-05-22T02:48:00';
+
+    public ?string $model10 = '2021-05-22T02:48:00';
+
+    public ?string $model11 = '2021-05-22T02:48:00';
+
+    public ?string $model12 = '2021-05-22T02:48:00';
+};
 ?>
 
 <div>

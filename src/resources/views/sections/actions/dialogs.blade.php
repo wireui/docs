@@ -1,72 +1,100 @@
 <?php
 
-use function Livewire\Volt\{uses};
+use Livewire\Component;
 use WireUi\Traits\WireUiActions;
 
-uses([WireUiActions::class]);
+new class extends Component {
+    use WireUiActions;
 
-$save = fn() => $this->notification()->send([
-    'icon' => 'success',
-    'title' => 'You confirmed!',
-]);
+    public function save(): void
+    {
+        $this->notification()->send([
+            'icon' => 'success',
+            'title' => 'You confirmed!',
+        ]);
+    }
 
-$cancel = fn() => $this->notification()->send([
-    'icon' => 'error',
-    'title' => 'You not confirmed!',
-]);
+    public function cancel(): void
+    {
+        $this->notification()->send([
+            'icon' => 'error',
+            'title' => 'You not confirmed!',
+        ]);
+    }
 
-$delete = fn() => $this->notification()->send([
-    'icon' => 'warning',
-    'title' => 'You deleted!',
-]);
+    public function delete(): void
+    {
+        $this->notification()->send([
+            'icon' => 'warning',
+            'title' => 'You deleted!',
+        ]);
+    }
 
-$successDialog = fn() => $this->dialog()->show([
-    'icon' => 'success',
-    'title' => 'Success Dialog!',
-    'description' => 'This is a description.',
-]);
+    public function successDialog(): void
+    {
+        $this->dialog()->show([
+            'icon' => 'success',
+            'title' => 'Success Dialog!',
+            'description' => 'This is a description.',
+        ]);
+    }
 
-$errorDialog = fn() => $this->dialog()->show([
-    'icon' => 'error',
-    'title' => 'Error Dialog!',
-    'description' => 'Woops, its an error.',
-]);
+    public function errorDialog(): void
+    {
+        $this->dialog()->show([
+            'icon' => 'error',
+            'title' => 'Error Dialog!',
+            'description' => 'Woops, its an error.',
+        ]);
+    }
 
-$infoDialog = fn() => $this->dialog()->show([
-    'icon' => 'info',
-    'title' => 'Info Dialog!',
-    'description' => 'This is a description.',
-]);
+    public function infoDialog(): void
+    {
+        $this->dialog()->show([
+            'icon' => 'info',
+            'title' => 'Info Dialog!',
+            'description' => 'This is a description.',
+        ]);
+    }
 
-$confirmSimple = fn() => $this->dialog()->confirm([
-    'title' => 'Are you Sure?',
-    'description' => 'Save the information?',
-    'acceptLabel' => 'Yes, save it',
-    'method' => 'save',
-    'params' => 'Saved',
-]);
+    public function confirmSimple(): void
+    {
+        $this->dialog()->confirm([
+            'title' => 'Are you Sure?',
+            'description' => 'Save the information?',
+            'acceptLabel' => 'Yes, save it',
+            'method' => 'save',
+            'params' => 'Saved',
+        ]);
+    }
 
-$confirmFull = fn() => $this->dialog()->confirm([
-    'title' => 'Are you Sure?',
-    'description' => 'Save the information?',
-    'icon' => 'question',
-    'accept' => [
-        'label' => 'Yes, save it',
-        'method' => 'save',
-        'params' => 'Saved',
-    ],
-    'reject' => [
-        'label' => 'No, cancel',
-        'method' => 'cancel',
-    ],
-]);
+    public function confirmFull(): void
+    {
+        $this->dialog()->confirm([
+            'title' => 'Are you Sure?',
+            'description' => 'Save the information?',
+            'icon' => 'question',
+            'accept' => [
+                'label' => 'Yes, save it',
+                'method' => 'save',
+                'params' => 'Saved',
+            ],
+            'reject' => [
+                'label' => 'No, cancel',
+                'method' => 'cancel',
+            ],
+        ]);
+    }
 
-$customDialog = fn() => $this->dialog()
-    ->id('custom')
-    ->show([
-        'icon' => 'question',
-    ]);
-
+    public function customDialog(): void
+    {
+        $this->dialog()
+            ->id('custom')
+            ->show([
+                'icon' => 'question',
+            ]);
+    }
+};
 ?>
 
 <div>

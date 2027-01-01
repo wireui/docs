@@ -1,9 +1,16 @@
 <?php
 
-use function Livewire\Volt\{state};
+use Livewire\Component;
 
-state(['model1' => null, 'model2' => null, 'model3' => null, 'model4' => null]);
+new class extends Component {
+    public mixed $model1 = null;
 
+    public mixed $model2 = null;
+
+    public mixed $model3 = null;
+
+    public mixed $model4 = null;
+};
 ?>
 
 <div>

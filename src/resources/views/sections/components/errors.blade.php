@@ -1,14 +1,16 @@
 <?php
 
-use function Livewire\Volt\{mount};
+use Livewire\Component;
 
-mount(function () {
-    $this->addError('name', 'The name field is required');
-    $this->addError('email', 'You must inform a valid email');
-    $this->addError('address', 'This address is invalid');
-    $this->addError('phone', 'The phone field is required');
-});
-
+new class extends Component {
+    public function mount(): void
+    {
+        $this->addError('name', 'The name field is required');
+        $this->addError('email', 'You must inform a valid email');
+        $this->addError('address', 'This address is invalid');
+        $this->addError('phone', 'The phone field is required');
+    }
+};
 ?>
 
 <div>

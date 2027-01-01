@@ -1,9 +1,16 @@
 <?php
 
-use function Livewire\Volt\{state};
+use Livewire\Component;
 
-state(['model1' => [], 'model2' => [], 'model3' => [], 'model4' => []]);
+new class extends Component {
+    public array $model1 = [];
 
+    public array $model2 = [];
+
+    public array $model3 = [];
+
+    public array $model4 = [];
+};
 ?>
 
 <div>

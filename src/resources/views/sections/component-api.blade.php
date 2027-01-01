@@ -1,21 +1,29 @@
 <?php
 
-use function Livewire\Volt\{state, computed};
+use Livewire\Attributes\Computed;
+use Livewire\Component;
 
-state(['items', 'tab' => 'props']);
+new class extends Component {
+    public array $items = [];
 
-$setTab = function (string $tab) {
-    $this->tab = $tab;
+    public string $tab = 'props';
+
+    public function setTab(string $tab): void
+    {
+        $this->tab = $tab;
+    }
+
+    #[Computed]
+    public function getItems(): array
+    {
+        return data_get($this->items, $this->tab, []);
+    }
+
+    public function getVariant(string $tab): string
+    {
+        return $this->tab === $tab ? 'light' : 'flat';
+    }
 };
-
-$getItems = computed(function () {
-    return data_get($this->items, $this->tab, []);
-});
-
-$getVariant = function (string $tab) {
-    return $this->tab === $tab ? 'light' : 'flat';
-};
-
 ?>
 
 <x-docs::tables>

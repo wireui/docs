@@ -1,24 +1,24 @@
 <?php
 
+use Livewire\Component;
 use WireUi\Traits\WireUiActions;
-use function Livewire\Volt\{uses, state};
 
-uses([WireUiActions::class]);
+new class extends Component {
+    use WireUiActions;
 
-$agree = function () {
-    $this->modal()->close('simpleModal');
+    public function agree(): void
+    {
+        $this->modal()->close('simpleModal');
+        $this->modal()->close('persistentModal');
+        $this->notification()->success('You agreed!');
+    }
 
-    $this->modal()->close('persistentModal');
-
-    $this->notification()->success('You agreed!');
+    public function save(): void
+    {
+        $this->modal()->close('cardModal');
+        $this->notification()->success('You saved!');
+    }
 };
-
-$save = function () {
-    $this->modal()->close('cardModal');
-
-    $this->notification()->success('You saved!');
-};
-
 ?>
 
 <div>
@@ -58,6 +58,11 @@ $save = function () {
         A straightforward method for utilizing the modal involves placing a card within it and incorporating a button
         that triggers the modal when clicked.
     </x-docs::text>
+
+    <x-alert title="Attention!" class="my-4" warning>
+        The button opens the modal with Alpine, which only works inside an element with <b>x-data</b>. Livewire components
+        already work. In other pages, add <b>x-data</b> to a parent of the button, such as the <b>body</b> tag.
+    </x-alert>
 
     <x-docs::code.preview language="blade">
         @verbatim
