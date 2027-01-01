@@ -361,7 +361,13 @@
 
     <x-docs::code.block language="blade">
         @verbatim
-            <x-select label="User" wire:model="user" :options="$users" option-label="name" option-value="id">
+            <x-select
+                label="User"
+                wire:model="user"
+                :options="$users->map->only(['id', 'name', 'email'])"
+                option-label="name"
+                option-value="id"
+            >
                 <x-slot:option>
                     <div>
                         <div x-text="option.label"></div>
