@@ -1,61 +1,83 @@
 <?php
 
-use function Livewire\Volt\{uses};
+use Livewire\Component;
 use WireUi\Traits\WireUiActions;
 
-uses([WireUiActions::class]);
+new class extends Component {
+    use WireUiActions;
 
-$save = fn() => $this->notification()->send([
-    'icon' => 'success',
-    'title' => 'You confirmed!',
-]);
+    public function save(): void
+    {
+        $this->notification()->send([
+            'icon' => 'success',
+            'title' => 'You confirmed!',
+        ]);
+    }
 
-$cancel = fn() => $this->notification()->send([
-    'icon' => 'error',
-    'title' => 'You not confirmed!',
-]);
+    public function cancel(): void
+    {
+        $this->notification()->send([
+            'icon' => 'error',
+            'title' => 'You not confirmed!',
+        ]);
+    }
 
-$successNotification = fn() => $this->notification()->send([
-    'icon' => 'success',
-    'title' => 'Success Notification!',
-    'description' => 'This is a description.',
-]);
+    public function successNotification(): void
+    {
+        $this->notification()->send([
+            'icon' => 'success',
+            'title' => 'Success Notification!',
+            'description' => 'This is a description.',
+        ]);
+    }
 
-$errorNotification = fn() => $this->notification()->send([
-    'icon' => 'error',
-    'title' => 'Error Notification!',
-    'description' => 'Woops, its an error.',
-]);
+    public function errorNotification(): void
+    {
+        $this->notification()->send([
+            'icon' => 'error',
+            'title' => 'Error Notification!',
+            'description' => 'Woops, its an error.',
+        ]);
+    }
 
-$infoNotification = fn() => $this->notification()->send([
-    'icon' => 'info',
-    'title' => 'Info Notification!',
-    'description' => 'This is a description.',
-]);
+    public function infoNotification(): void
+    {
+        $this->notification()->send([
+            'icon' => 'info',
+            'title' => 'Info Notification!',
+            'description' => 'This is a description.',
+        ]);
+    }
 
-$confirmSimple = fn() => $this->notification()->confirm([
-    'title' => 'Are you Sure?',
-    'description' => 'Save the information?',
-    'acceptLabel' => 'Yes, save it',
-    'method' => 'save',
-    'params' => 'Saved',
-]);
+    public function confirmSimple(): void
+    {
+        $this->notification()->confirm([
+            'title' => 'Are you Sure?',
+            'description' => 'Save the information?',
+            'acceptLabel' => 'Yes, save it',
+            'method' => 'save',
+            'params' => 'Saved',
+        ]);
+    }
 
-$confirmFull = fn() => $this->notification()->confirm([
-    'title' => 'Are you Sure?',
-    'description' => 'Save the information?',
-    'icon' => 'question',
-    'accept' => [
-        'label' => 'Yes, save it',
-        'method' => 'save',
-        'params' => 'Saved',
-    ],
-    'reject' => [
-        'label' => 'No, cancel',
-        'method' => 'cancel',
-    ],
-]);
-
+    public function confirmFull(): void
+    {
+        $this->notification()->confirm([
+            'title' => 'Are you Sure?',
+            'description' => 'Save the information?',
+            'icon' => 'question',
+            'accept' => [
+                'label' => 'Yes, save it',
+                'method' => 'save',
+                'params' => 'Saved',
+            ],
+            'reject' => [
+                'label' => 'No, cancel',
+                'method' => 'cancel',
+            ],
+        ]);
+    }
+};
 ?>
 
 <div>

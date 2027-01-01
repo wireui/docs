@@ -35,7 +35,7 @@
         </x-docs::list.item>
 
         <x-docs::list.item>
-            <x-link href="https://livewire.laravel.com" label="Livewire 3" target="_blank" underline="none" teal />
+            <x-link href="https://livewire.laravel.com" label="Livewire 3.x|4.x" target="_blank" underline="none" teal />
         </x-docs::list.item>
     </x-docs::list>
 
